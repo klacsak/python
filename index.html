@@ -1,0 +1,703 @@
+<!-- ... existing code ... -->
+                    <div>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">Python KészségMűhely</h1>
+                        <p class="text-xs text-pyblue-100 hidden sm:block">72 lépéses interaktív gyakorló & Szókratészi Mentor</p>
+                    </div>
+                </div>
+            </div>
+<!-- ... existing code ... -->
+            <div class="p-4 border-b border-slate-100 bg-pyblue-50/60">
+                <div class="flex items-center justify-between text-xs font-semibold text-pyblue-dark mb-1.5">
+                    <span>Összesített haladás</span>
+                    <span id="progressText">0 / 72 készség (0%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+<!-- ... existing code ... -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span id="topicBadge" class="px-2.5 py-1 rounded-lg bg-pyblue-50 text-pyblue text-xs font-semibold">1. Témakör</span>
+                            <span id="taskCounter" class="text-xs font-medium text-slate-400">1 / 72</span>
+                        </div>
+                        <div id="solvedBadge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+<!-- ... existing code ... -->
+                    <!-- Kontextus / Előre megadott adatok doboz (ha van) -->
+                    <div id="contextBox" class="hidden mt-4 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm font-mono text-slate-700">
+                        <div class="text-[11px] font-sans font-semibold uppercase tracking-wider text-slate-500 mb-1">Előre adott változó(k) a háttérben:</div>
+                        <pre id="contextCode" class="whitespace-pre-wrap"></pre>
+                    </div>
+
+                    <!-- Minta bemeneti fájl tartalma doboz (fájlfeldolgozós feladatokhoz) -->
+                    <div id="filePreviewBox" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm font-mono text-slate-800">
+                        <div class="flex items-center gap-1.5 text-[11px] font-sans font-semibold uppercase tracking-wider text-amber-800 mb-1.5">
+                            <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span>Minta bemeneti fájl tartalma (<span id="filePreviewName" class="font-mono lowercase"></span>):</span>
+                        </div>
+                        <pre id="filePreviewContent" class="whitespace-pre-wrap bg-white/80 p-2.5 rounded-lg border border-amber-200/70 text-slate-700"></pre>
+                    </div>
+                </section>
+<!-- ... existing code ... -->
+                        <!-- Mentor beszélgetési napló -->
+                        <div id="mentorLog" class="flex-1 p-4 space-y-3 overflow-y-auto min-h-[220px] max-h-[340px] bg-slate-50/70 text-sm">
+                            <!-- Dinamikusan töltődik -->
+                        </div>
+
+                        <!-- Mintamegoldás sáv (alapból letiltva, 3 sikertelen próbálkozás után feloldódik) -->
+                        <div id="solutionBar" class="px-4 py-3 bg-slate-50 border-t border-slate-200">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="solutionHintText" class="text-xs text-slate-500 font-medium">A mintamegoldás 3 sikertelen próbálkozás után oldódik fel.</span>
+                                <button id="revealSolutionBtn" disabled class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex-shrink-0">
+                                    Mintamegoldás megtekintése
+                                </button>
+                            </div>
+                            <div id="sampleSolutionBox" class="hidden mt-2.5 p-3 rounded-xl bg-slate-900 text-pygold font-mono text-xs whitespace-pre-wrap"></div>
+                        </div>
+                    </section>
+                </div>
+<!-- ... existing code ... -->
+            <div class="px-6 py-4 bg-pyblue text-white flex items-center justify-between no-print">
+                <div>
+                    <h2 class="text-lg font-bold">Python KészségMűhely – Önértékelő Táblázat</h2>
+                    <p class="text-xs text-pyblue-100">Mind a 72 "Képes vagyok..." állítás összesítve</p>
+                </div>
+                <div class="flex items-center gap-2">
+<!-- ... existing code ... -->
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                <th class="py-3 px-4 font-bold w-10">#</th>
+                                <th class="py-3 px-4 font-bold">Képes vagyok...</th>
+                                <th class="py-3 px-4 font-bold">Mintapélda</th>
+                                <th class="py-3 px-4 font-bold w-28">Állapot</th>
+                                <th class="py-3 px-4 font-bold w-36">Önértékelés</th>
+                            </tr>
+                        </thead>
+<!-- ... existing code ... -->
+        // =====================================================================
+        // 1. TÉMAKÖRÖK ÉS MIND A 72 KÉSZSÉG ADATBÁZISA
+        // =====================================================================
+        const TOPICS = [
+            { id: 1, name: "1. Kiíratás és adatbekérés" },
+            { id: 2, name: "2. Számítások és formázás" },
+            { id: 3, name: "3. Elágazások" },
+            { id: 4, name: "4. Ciklusok" },
+            { id: 5, name: "5. Listák alapjai" },
+            { id: 6, name: "6. Szövegkezelés" },
+            { id: 7, name: "7. Függvények és szótárak" },
+            { id: 8, name: "8. Véletlenszám és fájlkezelés alapjai" },
+            { id: 9, name: "9. Listák bejárása" },
+            { id: 10, name: "10. Konkrét fájlok feldolgozása" },
+            { id: 11, name: "11. Egyszerű típusalgoritmusok" },
+            { id: 12, name: "12. Összetett típusalgoritmusok" }
+        ];
+<!-- ... existing code ... -->
+            // --- 7. TÉMAKÖR: FÜGGVÉNYEK ÉS SZÓTÁRAK (44-49) ---
+            {
+                id: 44, topicId: 7,
+<!-- ... existing code ... -->
+            {
+                id: 47, topicId: 7,
+                title: "Képes vagyok szótárat létrehozni.",
+<!-- ... existing code ... -->
+            {
+                id: 48, topicId: 7,
+                title: "Képes vagyok adatot lekérdezni egy szótárból.",
+<!-- ... existing code ... -->
+            {
+                id: 49, topicId: 7,
+                title: "Képes vagyok új kulcs-érték párt létrehozni.",
+<!-- ... existing code ... -->
+            // --- 8. TÉMAKÖR: VÉLETLENSZÁM ÉS FÁJLKEZELÉS ALAPJAI (50-52) ---
+            {
+                id: 50, topicId: 8,
+                title: "Képes vagyok véletlenszámot generálni.",
+<!-- ... existing code ... -->
+                    if (new RegExp(`^\\s+print\\s*\\(\\s*${fvar}\\.read\\s*\\(\\s*\\)\\s*\\)`, 'm').test(c)) return { ok: true };
+                    return { ok: false, msg: `A fájl megnyitása rendben! Olvasd ki és írd ki a tartalmát: print(${fvar}.read()).` };
+                }
+            },
+
+            // --- 9. TÉMAKÖR: LISTÁK BEJÁRÁSA (53-57) ---
+            {
+                id: 53, topicId: 9,
+                title: "Képes vagyok egy lista elemeit az indexükkel együtt kiírni (enumerate).",
+                task: "Járd be a gyumolcsok listát az enumerate() függvény segítségével, és írd ki minden elem indexét és értékét egy sorban!",
+                context: 'gyumolcsok = ["alma", "körte", "barack"]',
+                sample: "for i, g in enumerate(gyumolcsok):\n    print(i, g)",
+                output: "0 alma\n1 körte\n2 barack",
+                hints: [
+                    "Melyik beépített Python függvény adja vissza egyszerre az elem indexét és magát az elemet bejáráskor?",
+                    "Az enumerate(gyumolcsok) két értéket ad vissza minden körben: hány ciklusváltozót kell megadnod a for után (vesszővel elválasztva)?",
+                    "Használd a for i, g in enumerate(gyumolcsok): fejlécet, majd behúzással írd ki: print(i, g)!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (!/\benumerate\s*\(/.test(c)) return { ok: false, msg: "Melyik beépített függvénnyel tudod egyszerre megkapni a lista indexeit és elemeit?" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s*,\s*([a-zA-Z_]\w*)\s+in\s+enumerate\s*\(\s*gyumolcsok\s*\)\s*:/);
+                    if (!m) return { ok: false, msg: "Az enumerate() párokat (index, elem) ad vissza! Megadtál két ciklusváltozót vesszővel elválasztva a for után?" };
+                    const [, v1, v2] = m;
+                    if (new RegExp(`^\\s+print\\s*\\(.*${v1}.*${v2}.*\\)`, 'm').test(c)) return { ok: true };
+                    return { ok: false, msg: `A ciklus fejléce remek! Írd ki a cikluson belül behúzással mindkét változót (${v1} és ${v2})!` };
+                }
+            },
+            {
+                id: 54, topicId: 9,
+                title: "Képes vagyok egy lista elemeit index alapján módosítani (range(len(...))).",
+                task: "Duplázd meg a szamok lista minden elemét helyben, index alapú bejárással (range(len(szamok)))!",
+                context: "szamok = [3, 5, 8, 10]",
+                sample: "for i in range(len(szamok)):\n    szamok[i] *= 2",
+                output: "(A szamok lista új tartalma: [6, 10, 16, 20])",
+                hints: [
+                    "Ahhoz, hogy módosítani tudd a lista elemeit, az indexeikre van szükség. Hogyan generálsz indexeket 0-tól a lista hosszáig?",
+                    "A range(len(szamok)) adja meg az összes érvényes indexet. Hogyan hivatkozol a lista i-edik elemére?",
+                    "A cikluson belül használd a szamok[i] *= 2 (vagy szamok[i] = szamok[i] * 2) utasítást!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (!/range\s*\(\s*len\s*\(\s*szamok\s*\)\s*\)/.test(c)) return { ok: false, msg: "Hogyan járod be a szamok lista indexeit a range() és a len() kombinálásával?" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+range\s*\(\s*len\s*\(\s*szamok\s*\)\s*\)\s*:/);
+                    if (!m) return { ok: false, msg: "Ellenőrizd a for ciklus fejlécét: for i in range(len(szamok)):" };
+                    const idx = m[1];
+                    const modRe = new RegExp(`^\\s+szamok\\s*\\[\\s*${idx}\\s*\\]\\s*(\\*=\\s*2|=\\s*szamok\\s*\\[\\s*${idx}\\s*\\]\\s*\\*\\s*2|=\\s*2\\s*\\*\\s*szamok\\s*\\[\\s*${idx}\\s*\\])`, 'm');
+                    if (modRe.test(c)) return { ok: true };
+                    return { ok: false, msg: `Az indexek bejárása szuper! Hogyan duplázod meg a szamok[${idx}] elemet helyben?` };
+                }
+            },
+            {
+                id: 55, topicId: 9,
+                title: "Képes vagyok két azonos hosszúságú listát egyszerre bejárni (zip).",
+                task: "Járd be egyszerre a nevek és jegyek listákat a zip() függvénnyel, és írd ki őket páronként!",
+                context: 'nevek = ["Anna", "Béla", "Csaba"]\njegyek = [5, 4, 5]',
+                sample: "for nev, jegy in zip(nevek, jegyek):\n    print(nev, jegy)",
+                output: "Anna 5\nBéla 4\nCsaba 5",
+                hints: [
+                    "Melyik beépített Python függvény 'cipzározza össze' két lista összetartozó elemeit?",
+                    "A zip(nevek, jegyek) minden lépésben egy párt ad vissza. Hány változót írj a for után?",
+                    "Írd be: for nev, jegy in zip(nevek, jegyek):, majd behúzással print(nev, jegy)!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (!/\bzip\s*\(/.test(c)) return { ok: false, msg: "Melyik függvénnyel tudsz két listát párhuzamosan, páronként bejárni?" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s*,\s*([a-zA-Z_]\w*)\s+in\s+zip\s*\(\s*nevek\s*,\s*jegyek\s*\)\s*:/);
+                    if (!m) return { ok: false, msg: "Ellenőrizd a fejlécet: két ciklusváltozót adtál meg a zip(nevek, jegyek) bejárásához?" };
+                    const [, v1, v2] = m;
+                    if (new RegExp(`^\\s+print\\s*\\(.*${v1}.*${v2}.*\\)`, 'm').test(c)) return { ok: true };
+                    return { ok: false, msg: `A párhuzamos bejárás jó! Írd ki behúzással a ${v1} és ${v2} változókat!` };
+                }
+            },
+            {
+                id: 56, topicId: 9,
+                title: "Képes vagyok egy lista elemeit fordított sorrendben bejárni.",
+                task: "Írd ki a szamok lista elemeit fordított sorrendben (hátulról előre) a reversed() függvény vagy a [::-1] szeletelés segítségével!",
+                context: "szamok = [10, 20, 30, 40]",
+                sample: "for sz in reversed(szamok):\n    print(sz)",
+                output: "40\n30\n20\n10",
+                hints: [
+                    "Melyik beépített függvény fordítja meg egy lista bejárási sorrendjét, vagy milyen szeleteléssel tudsz visszafelé lépkedni?",
+                    "Használhatod a reversed(szamok) függvényt vagy a szamok[::-1] kifejezést a for ciklusban.",
+                    "Írd be: for sz in reversed(szamok):, majd behúzással print(sz)!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+(reversed\s*\(\s*szamok\s*\)|szamok\s*\[\s*::\s*-1\s*\])\s*:/);
+                    if (!m) return { ok: false, msg: "Hogyan adod meg a for ciklusban, hogy a szamok listát fordított sorrendben járja be? (Tipp: reversed() vagy [::-1])" };
+                    const v = m[1];
+                    if (new RegExp(`^\\s+print\\s*\\(\\s*${v}\\s*\\)`, 'm').test(c)) return { ok: true };
+                    return { ok: false, msg: `A fordított bejárás remek! Írd ki a ${v} ciklusváltozót behúzással!` };
+                }
+            },
+            {
+                id: 57, topicId: 9,
+                title: "Képes vagyok beágyazott listát (mátrixot) bejárni egymásba ágyazott ciklusokkal.",
+                task: "Írd ki a matrix kétdimenziós lista minden egyes elemét két egymásba ágyazott for ciklus segítségével!",
+                context: "matrix = [[1, 2], [3, 4], [5, 6]]",
+                sample: "for sor in matrix:\n    for elem in sor:\n        print(elem)",
+                output: "1\n2\n3\n4\n5\n6",
+                hints: [
+                    "A külső for ciklus a mátrix sorain (belső listáin) megy végig: for sor in matrix:",
+                    "Hogyan mész végig egy adott sor egyes elemein a külső cikluson belül?",
+                    "A belső ciklus: for elem in sor: (behúzva), majd kétszeres behúzással print(elem)!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    const m1 = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+matrix\s*:/);
+                    if (!m1) return { ok: false, msg: "Először írj egy külső for ciklust, amely a matrix sorain megy végig!" };
+                    const rowVar = m1[1];
+                    const m2 = c.match(new RegExp(`^\\s+for\\s+([a-zA-Z_]\\w*)\\s+in\\s+${rowVar}\\s*:`, 'm'));
+                    if (!m2) return { ok: false, msg: `A külső ciklus jó! Most a ${rowVar} elemein menj végig egy belső, behúzott for ciklussal!` };
+                    const elemVar = m2[1];
+                    if (new RegExp(`^\\s+print\\s*\\(\\s*${elemVar}\\s*\\)`, 'm').test(c)) return { ok: true };
+                    return { ok: false, msg: `Mindkét ciklus megvan! Kétszeres behúzással írd ki a ${elemVar} változót!` };
+                }
+            },
+
+            // --- 10. TÉMAKÖR: KONKRÉT FÁJLOK FELDOLGOZÁSA (58-62) ---
+            {
+                id: 58, topicId: 10,
+                title: "Képes vagyok egy szöveges fájlt soronként beolvasni és tisztítani (.strip()).",
+                task: 'Nyisd meg a "nevek.txt" fájlt olvasásra, járd be soronként egy for ciklussal, és írd ki minden sort a sorvégi sortörés eltávolításával (.strip())!',
+                sampleFileName: "nevek.txt",
+                sampleFileContent: "Anna\nBéla\nCsaba",
+                sample: 'with open("nevek.txt") as f:\n    for sor in f:\n        print(sor.strip())',
+                output: "Anna\nBéla\nCsaba",
+                hints: [
+                    'Nyisd meg a fájlt: with open("nevek.txt") as f:',
+                    "A fájlváltozón közvetlenül végig tudsz menni egy for sor in f: ciklussal!",
+                    "Melyik szöveg-metódus távolítja el a sorvégi láthatatlan sortörést (\\n) kiírás előtt? Használd a print(sor.strip()) utasítást!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    const m = c.match(/\bwith\s+open\s*\(\s*(['"])nevek\.txt\1(\s*,\s*(['"])r\3)?\s*\)\s+as\s+([a-zA-Z_]\w*)\s*:/);
+                    if (!m) return { ok: false, msg: 'Nyisd meg a "nevek.txt" fájlt a with open("nevek.txt") as f: szerkezettel!' };
+                    const fvar = m[4];
+                    const m2 = c.match(new RegExp(`^\\s+for\\s+([a-zA-Z_]\\w*)\\s+in\\s+${fvar}\\s*:`, 'm'));
+                    if (!m2) return { ok: false, msg: `Hogyan járod be soronként a ${fvar} fájlt egy for ciklussal?` };
+                    const svar = m2[1];
+                    if (new RegExp(`print\\s*\\(\\s*${svar}\\.strip\\s*\\(\\s*\\)\\s*\\)`).test(c)) return { ok: true };
+                    return { ok: false, msg: `A bejárás jó! Ne felejtsd el tisztítani a ${svar} végét a .strip() metódussal kiírás közben!` };
+                }
+            },
+            {
+                id: 59, topicId: 10,
+                title: "Képes vagyok számokat tartalmazó fájl sorait listába gyűjteni és egész számmá alakítani.",
+                task: 'Hozz létre egy üres pontok = [] listát, nyisd meg a "pontok.txt" fájlt, és minden sorát egész számmá (int) alakítva add hozzá a listához!',
+                sampleFileName: "pontok.txt",
+                sampleFileContent: "12\n25\n18",
+                sample: 'pontok = []\nwith open("pontok.txt") as f:\n    for sor in f:\n        pontok.append(int(sor.strip()))',
+                output: "(A pontok lista tartalma: [12, 25, 18])",
+                hints: [
+                    "Először hozz létre egy üres listát: pontok = [].",
+                    'Nyisd meg a "pontok.txt" fájlt és járd be soronként (for sor in f:).',
+                    "A fájlból érkező sor szöveg (str)! Alakítsd int()-tel egész számmá (int(sor.strip())), és fűzd a listához a pontok.append(...) metódussal!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (!/\bpontok\s*=\s*\[\s*\]/.test(c)) return { ok: false, msg: "Létrehoztad először az üres pontok = [] listát?" };
+                    const m = c.match(/\bwith\s+open\s*\(\s*(['"])pontok\.txt\1(\s*,\s*(['"])r\3)?\s*\)\s+as\s+([a-zA-Z_]\w*)\s*:/);
+                    if (!m) return { ok: false, msg: 'Nyisd meg a "pontok.txt" fájlt with open(...) as f: szerkezettel!' };
+                    const fvar = m[4];
+                    const m2 = c.match(new RegExp(`^\\s+for\\s+([a-zA-Z_]\\w*)\\s+in\\s+${fvar}\\s*:`, 'm'));
+                    if (!m2) return { ok: false, msg: `Járd be soronként a ${fvar} fájlt egy for ciklussal!` };
+                    const svar = m2[1];
+                    if (!/\bint\s*\(/.test(c)) return { ok: false, msg: "A fájlból beolvasott sor szöveg! Melyik függvénnyel alakítod egész számmá?" };
+                    if (new RegExp(`pontok\\.append\\s*\\(\\s*int\\s*\\(\\s*${svar}(\\.strip\\s*\\(\\s*\\))?\\s*\\)\\s*\\)`).test(c)) return { ok: true };
+                    return { ok: false, msg: `Fűzd hozzá az egész számmá alakított ${svar} értéket a pontok listához az .append() metódussal!` };
+                }
+            },
+            {
+                id: 60, topicId: 10,
+                title: "Képes vagyok pontosvesszővel tagolt (CSV) fájl sorait mezőkre bontani.",
+                task: 'Nyisd meg a "tanulok.csv" fájlt, járd be soronként, bontsd fel minden sort pontosvessző (";") mentén, és írd ki az első két mezőt!',
+                sampleFileName: "tanulok.csv",
+                sampleFileContent: "Anna;5\nBéla;4\nCsaba;5",
+                sample: 'with open("tanulok.csv") as f:\n    for sor in f:\n        adat = sor.strip().split(";")\n        print(adat[0], adat[1])',
+                output: "Anna 5\nBéla 4\nCsaba 5",
+                hints: [
+                    'Nyisd meg a "tanulok.csv" fájlt és járd be soronként (for sor in f:).',
+                    'Melyik metódussal bontod fel a megtisztított sort pontosvessző mentén? (Tipp: .split(";"))',
+                    'Tárolt el az eredményt pl. adat = sor.strip().split(";"), majd írd ki: print(adat[0], adat[1])!'
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    const m = c.match(/\bwith\s+open\s*\(\s*(['"])tanulok\.csv\1(\s*,\s*(['"])r\3)?\s*\)\s+as\s+([a-zA-Z_]\w*)\s*:/);
+                    if (!m) return { ok: false, msg: 'Nyisd meg a "tanulok.csv" fájlt with open(...) as f: szerkezettel!' };
+                    if (!/\.split\s*\(\s*(['"]);\1\s*\)/.test(c)) return { ok: false, msg: 'Melyik metódussal és elválasztó karakterrel bontod mezőkre a pontosvesszős sorokat?' };
+                    if (!/\bprint\s*\(/.test(c)) return { ok: false, msg: "A darabolás szuper! Írd is ki az első két mezőt a print() függvénnyel!" };
+                    return { ok: true };
+                }
+            },
+            {
+                id: 61, topicId: 10,
+                title: "Képes vagyok egy fejléces CSV fájl első sorát átugrani feldolgozás közben.",
+                task: 'Nyisd meg a "meresek.csv" fájlt, ugorj át az első (fejléc) soron a next(f) vagy f.readline() segítségével, majd írd ki a többi sort tisztítva!',
+                sampleFileName: "meresek.csv",
+                sampleFileContent: "nap;homerseklet\nHetfo;18\nKedd;21",
+                sample: 'with open("meresek.csv") as f:\n    next(f)\n    for sor in f:\n        print(sor.strip())',
+                output: "Hetfo;18\nKedd;21",
+                hints: [
+                    'Nyisd meg a "meresek.csv" fájlt a with open("meresek.csv") as f: sorral.',
+                    "A for ciklus ELŐTT olvasd be és dobd el az első sort! Melyik utasítás lépteti a fájlt egy sorral előre? (next(f) vagy f.readline())",
+                    "Ezután a for sor in f: ciklus már a 2. sortól indul — írd ki benne a sor.strip() értékét!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    const m = c.match(/\bwith\s+open\s*\(\s*(['"])meresek\.csv\1(\s*,\s*(['"])r\3)?\s*\)\s+as\s+([a-zA-Z_]\w*)\s*:/);
+                    if (!m) return { ok: false, msg: 'Nyisd meg a "meresek.csv" fájlt with open("meresek.csv") as f: szerkezettel!' };
+                    const fvar = m[4];
+                    const skipRe = new RegExp(`(next\\s*\\(\\s*${fvar}\\s*\\)|${fvar}\\.readline\\s*\\(\\s*\\))`);
+                    if (!skipRe.test(c)) return { ok: false, msg: `Hogyan léped át a fejléc sort a ciklus előtt? (Tipp: next(${fvar}) vagy ${fvar}.readline())` };
+                    const m2 = c.match(new RegExp(`^\\s+for\\s+([a-zA-Z_]\\w*)\\s+in\\s+${fvar}\\s*:`, 'm'));
+                    if (!m2) return { ok: false, msg: `A fejléc átugrása jó! Most járd be a maradék sorokat egy for ciklussal!` };
+                    if (/\bprint\s*\(/.test(c)) return { ok: true };
+                    return { ok: false, msg: "Írd ki a feldolgozott adat-sorokat a cikluson belül!" };
+                }
+            },
+            {
+                id: 62, topicId: 10,
+                title: "Képes vagyok egy lista elemeit soronként fájlba írni.",
+                task: 'Nyisd meg a "ki.txt" fájlt írásra ("w"), majd egy for ciklussal írd bele a gyumolcsok lista minden elemét külön sorba (sortöréssel: "\\n")!',
+                context: 'gyumolcsok = ["alma", "körte", "barack"]',
+                sampleFileName: "ki.txt (elvárt kimeneti fájl)",
+                sampleFileContent: "alma\nkörte\nbarack",
+                sample: 'with open("ki.txt", "w") as ki:\n    for g in gyumolcsok:\n        ki.write(g + "\\n")',
+                output: '(A "ki.txt" fájl elkészült 3 sorral:\nalma\nkörte\nbarack)',
+                hints: [
+                    'Nyisd meg a fájlt írási módban: with open("ki.txt", "w") as ki:',
+                    "A fájl blokkján belül menj végig a gyumolcsok listán (for g in gyumolcsok:).",
+                    'A .write() nem tesz automatikusan sortörést! Fűzz hozzá "\\n"-t (vagy használd f"{g}\\n"-t) a ki.write(...) hívásban!'
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    const m = c.match(/\bwith\s+open\s*\(\s*(['"])ki\.txt\1\s*,\s*(['"])w\2\s*\)\s+as\s+([a-zA-Z_]\w*)\s*:/);
+                    if (!m) return { ok: false, msg: 'Nyisd meg a "ki.txt" fájlt írásra ("w" módban) with open(...) as ki: szerkezettel!' };
+                    const fvar = m[3];
+                    const m2 = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+gyumolcsok\s*:/);
+                    if (!m2) return { ok: false, msg: "Járd be a gyumolcsok listát egy for ciklussal a with blokkon belül!" };
+                    if (!new RegExp(`${fvar}\\.write\\s*\\(`).test(c)) return { ok: false, msg: `Melyik metódussal írsz a ${fvar} fájlba?` };
+                    if (!/\\n/.test(c)) return { ok: false, msg: 'A .write() nem tesz automatikusan új sort! Milyen speciális karakterrel (\\n) választod el a sorokat?' };
+                    return { ok: true };
+                }
+            },
+
+            // --- 11. TÉMAKÖR: EGYSZERŰ TÍPUSALGORITMUSOK (63-67) ---
+            {
+                id: 63, topicId: 11,
+                title: "Képes vagyok összegzés tételét megvalósítani ciklussal (sum() nélkül).",
+                task: "Számítsd ki a szamok lista elemeinek összegét ciklussal (a beépített sum() használata nélkül), osszeg = 0 kezdőértékkel!",
+                context: "szamok = [4, 7, 2, 9]",
+                sample: "osszeg = 0\nfor sz in szamok:\n    osszeg += sz",
+                output: "(Az osszeg változó végső értéke: 22)",
+                hints: [
+                    "Először hozz létre egy gyűjtőváltozót 0 kezdőértékkel: osszeg = 0.",
+                    "Menj végig a szamok lista elemein egy for ciklussal!",
+                    "Minden lépésben add hozzá az aktuális elemet a gyűjtőváltozóhoz: osszeg += sz!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (/\bsum\s*\(/.test(c)) return { ok: false, msg: "Ebben a feladatban a sum() függvény nélkül, saját ciklussal kell megvalósítanod az összegzés tételét! Hogyan indulnál egy osszeg = 0 változóval?" };
+                    if (!/\bosszeg\s*=\s*0/.test(c)) return { ok: false, msg: "Mi legyen az osszeg gyűjtőváltozó kezdőértéke a ciklus előtt?" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+szamok\s*:/);
+                    if (!m) return { ok: false, msg: "Járd be a szamok listát egy for ciklussal!" };
+                    const v = m[1];
+                    if (new RegExp(`^\\s+(osszeg\\s*\\+=\\s*${v}|osszeg\\s*=\\s*osszeg\\s*\\+\\s*${v})`, 'm').test(c)) return { ok: true };
+                    return { ok: false, msg: `Hogyan adod hozzá a(z) ${v} elemet az osszeg változóhoz minden lépésben?` };
+                }
+            },
+            {
+                id: 64, topicId: 11,
+                title: "Képes vagyok eldöntés tételét megvalósítani.",
+                task: "Döntsd el egy van = False logikai változóval és for ciklussal, hogy van-e negatív szám (< 0) a szamok listában! Találat esetén állítsd True-ra és lépj ki break-kel!",
+                context: "szamok = [5, 12, -3, 8]",
+                sample: "van = False\nfor sz in szamok:\n    if sz < 0:\n        van = True\n        break",
+                output: "(A van változó végső értéke: True)",
+                hints: [
+                    "Indulj abból, hogy még nem találtunk negatív számot: van = False.",
+                    "Járd be a szamok listát, és vizsgáld meg if segítségével, hogy az aktuális elem kisebb-e 0-nál!",
+                    "Ha találtál negatív számot, állítsd van = True-ra, majd melyik kulcsszóval szakítod meg azonnal a ciklust?"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (!/\bvan\s*=\s*False\b/.test(c)) return { ok: false, msg: "Milyen logikai kezdőértéket adjunk a van változónak a ciklus előtt?" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+szamok\s*:/);
+                    if (!m) return { ok: false, msg: "Írj egy for ciklust, amely végigmegy a szamok listán!" };
+                    const v = m[1];
+                    if (!new RegExp(`if\\s+${v}\\s*<\\s*0\\s*:`).test(c)) return { ok: false, msg: `Hogyan vizsgálod meg, hogy a(z) ${v} elem negatív-e?` };
+                    if (!/\bvan\s*=\s*True\b/.test(c)) return { ok: false, msg: "Ha találtunk negatív számot, mire kell átállítani a van változót?" };
+                    if (!/\bbreak\b/.test(c)) return { ok: false, msg: "Ha már megtaláltuk az első negatív számot, érdemes tovább keresni? Melyik kulcsszóval lépünk ki a ciklusból?" };
+                    return { ok: true };
+                }
+            },
+            {
+                id: 65, topicId: 11,
+                title: "Képes vagyok lineáris keresés tételét megvalósítani (index megkeresése).",
+                task: "Keresd meg az első 5-ös érték indexét a szamok listában! Használj index = -1 kezdőértéket, range(len(szamok)) ciklust és találatkor break-et!",
+                context: "szamok = [8, 3, 5, 9, 5]",
+                sample: "index = -1\nfor i in range(len(szamok)):\n    if szamok[i] == 5:\n        index = i\n        break",
+                output: "(Az index változó végső értéke: 2)",
+                hints: [
+                    "Miért jó az index = -1 kezdőérték? Mert ha nincs 5-ös a listában, ebből tudjuk, hogy nem találtuk meg.",
+                    "Mivel az elem helyére (indexére) vagyunk kíváncsiak, használd a for i in range(len(szamok)): ciklust!",
+                    "Ha szamok[i] == 5, mentsd el az indexet (index = i), majd lépj ki a ciklusból (break)!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (!/\bindex\s*=\s*-1\b/.test(c)) return { ok: false, msg: "Állítsd be az index = -1 kezdőértéket a ciklus előtt!" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+range\s*\(\s*len\s*\(\s*szamok\s*\)\s*\)\s*:/);
+                    if (!m) return { ok: false, msg: "Hogyan járod be a lista indexeit a range(len(szamok)) segítségével?" };
+                    const idx = m[1];
+                    if (!new RegExp(`if\\s+szamok\\s*\\[\\s*${idx}\\s*\\]\\s*==\\s*5\\s*:`).test(c)) return { ok: false, msg: `Hogyan vizsgálod meg, hogy a lista ${idx}-edik eleme egyenlő-e 5-tel?` };
+                    if (!new RegExp(`index\\s*=\\s*${idx}`).test(c)) return { ok: false, msg: `Ha megtaláltad az 5-öst, mentsd el az indexét: index = ${idx}!` };
+                    if (!/\bbreak\b/.test(c)) return { ok: false, msg: "Az ELSŐ 5-ös indexét keressük! Melyik kulcsszóval állítod meg a keresést az első találatnál?" };
+                    return { ok: true };
+                }
+            },
+            {
+                id: 66, topicId: 11,
+                title: "Képes vagyok maximumkiválasztás tételét megvalósítani ciklussal (max() nélkül).",
+                task: "Keresd meg a szamok lista legnagyobb elemét a max() függvény nélkül! Indulj a legnagyobb = szamok[0] kezdőértékből!",
+                context: "szamok = [14, 3, 27, 9, 18]",
+                sample: "legnagyobb = szamok[0]\nfor sz in szamok:\n    if sz > legnagyobb:\n        legnagyobb = sz",
+                output: "(A legnagyobb változó végső értéke: 27)",
+                hints: [
+                    "Miért a lista első elemét (legnagyobb = szamok[0]) választjuk kezdőértéknek, és nem a 0-t? (Gondolj a negatív számokra!)",
+                    "Járd be a szamok listát, és minden elemnél nézd meg: nagyobb-e, mint az eddigi legnagyobb?",
+                    "Ha sz > legnagyobb, akkor frissítsd a változót: legnagyobb = sz!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (/\bmax\s*\(/.test(c)) return { ok: false, msg: "Most a max() függvény nélkül, saját ciklussal valósítsd meg a maximumkiválasztást! Mi legyen a legnagyobb változó kezdőértéke?" };
+                    if (!/\blegnagyobb\s*=\s*szamok\s*\[\s*0\s*\]/.test(c)) return { ok: false, msg: "Állítsd be a legnagyobb változó kezdőértékét a lista legelső elemére: legnagyobb = szamok[0]!" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+szamok\s*:/);
+                    if (!m) return { ok: false, msg: "Járd be a szamok listát egy for ciklussal!" };
+                    const v = m[1];
+                    if (!new RegExp(`if\\s+${v}\\s*>\\s*legnagyobb\\s*:`).test(c)) return { ok: false, msg: `Hogyan hasonlítod össze az aktuális ${v} elemet az eddigi legnagyobb értékkel?` };
+                    if (new RegExp(`legnagyobb\\s*=\\s*${v}`).test(c)) return { ok: true };
+                    return { ok: false, msg: `Ha találtál nagyobb elemet, hogyan frissíted a legnagyobb változót?` };
+                }
+            },
+            {
+                id: 67, topicId: 11,
+                title: "Képes vagyok minimumkiválasztás helyének (indexének) meghatározására.",
+                task: "Keresd meg a szamok lista legkisebb elemének indexét! Használj min_i = 0 kezdőértéket és range(1, len(szamok)) (vagy range(len(szamok))) ciklust!",
+                context: "szamok = [14, 3, 27, 9, 18]",
+                sample: "min_i = 0\nfor i in range(1, len(szamok)):\n    if szamok[i] < szamok[min_i]:\n        min_i = i",
+                output: "(A min_i változó végső értéke: 1, mert szamok[1] == 3)",
+                hints: [
+                    "Kezdetben feltételezzük, hogy a 0. indexű elem a legkisebb: min_i = 0.",
+                    "Járd be az indexeket range(1, len(szamok)) segítségével, és hasonlítsd össze szamok[i]-t szamok[min_i]-vel!",
+                    "Ha szamok[i] < szamok[min_i], akkor az új legkisebb helye: min_i = i!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (/\bmin\s*\(/.test(c)) return { ok: false, msg: "Most a min() függvény nélkül, index-összehasonlítással keresd meg a legkisebb elem helyét!" };
+                    if (!/\bmin_i\s*=\s*0\b/.test(c)) return { ok: false, msg: "Indulj a min_i = 0 kezdőértékből!" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+range\s*\(\s*(1\s*,\s*)?len\s*\(\s*szamok\s*\)\s*\)\s*:/);
+                    if (!m) return { ok: false, msg: "Járd be a szamok indexeit range(1, len(szamok)) (vagy range(len(szamok))) ciklussal!" };
+                    const idx = m[1];
+                    if (!new RegExp(`if\\s+szamok\\s*\\[\\s*${idx}\\s*\\]\\s*<\\s*szamok\\s*\\[\\s*min_i\\s*\\]\\s*:`).test(c)) return { ok: false, msg: `Hogyan hasonlítod össze a(z) ${idx}-edik elemet az eddigi legkisebb (szamok[min_i]) elemmel?` };
+                    if (new RegExp(`min_i\\s*=\\s*${idx}`).test(c)) return { ok: true };
+                    return { ok: false, msg: `Ha kisebb elemet találtál, hogyan frissíted a min_i indexet?` };
+                }
+            },
+
+            // --- 12. TÉMAKÖR: ÖSSZETETT TÍPUSALGORITMUSOK (68-72) ---
+            {
+                id: 68, topicId: 12,
+                title: "Képes vagyok másolás tételét megvalósítani.",
+                task: "Gyűjtsd össze a szamok lista elemeinek négyzetét egy új negyzetek = [] listába for ciklus és .append() segítségével!",
+                context: "szamok = [2, 3, 4, 5]",
+                sample: "negyzetek = []\nfor sz in szamok:\n    negyzetek.append(sz ** 2)",
+                output: "(A negyzetek lista tartalma: [4, 9, 16, 25])",
+                hints: [
+                    "Először hozz létre egy üres cél-listát: negyzetek = [].",
+                    "Menj végig a szamok lista minden elemén egy for ciklussal!",
+                    "Minden elem négyzetét (sz ** 2 vagy sz * sz) add hozzá a negyzetek listához az .append() metódussal!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (!/\bnegyzetek\s*=\s*\[\s*\]/.test(c)) return { ok: false, msg: "Létrehoztad először az üres negyzetek = [] listát?" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+szamok\s*:/);
+                    if (!m) return { ok: false, msg: "Járd be a szamok listát egy for ciklussal!" };
+                    const v = m[1];
+                    if (new RegExp(`negyzetek\\.append\\s*\\(\\s*(${v}\\s*\\*\\*\\s*2|${v}\\s*\\*\\s*${v})\\s*\\)`).test(c)) return { ok: true };
+                    return { ok: false, msg: `Hogyan fűzöd hozzá a(z) ${v} négyzetét (${v} ** 2 vagy ${v} * ${v}) a negyzetek listához?` };
+                }
+            },
+            {
+                id: 69, topicId: 12,
+                title: "Képes vagyok kiválogatás tételét megvalósítani.",
+                task: "Válogasd ki a szamok lista páros elemeit egy új parosak = [] listába!",
+                context: "szamok = [3, 8, 11, 14, 2, 7]",
+                sample: "parosak = []\nfor sz in szamok:\n    if sz % 2 == 0:\n        parosak.append(sz)",
+                output: "(A parosak lista tartalma: [8, 14, 2])",
+                hints: [
+                    "Hozz létre egy üres listát a kiválogatott elemeknek: parosak = [].",
+                    "A for cikluson belül vizsgáld meg, hogy az aktuális elem páros-e (sz % 2 == 0)!",
+                    "Ha páros, fűzd hozzá a parosak listához: parosak.append(sz)!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (!/\bparosak\s*=\s*\[\s*\]/.test(c)) return { ok: false, msg: "Hozd létre először az üres parosak = [] listát!" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+szamok\s*:/);
+                    if (!m) return { ok: false, msg: "Járd be a szamok listát egy for ciklussal!" };
+                    const v = m[1];
+                    if (!new RegExp(`if\\s+${v}\\s*%\\s*2\\s*==\\s*0\\s*:`).test(c)) return { ok: false, msg: `Hogyan ellenőrzöd, hogy a(z) ${v} szám páros-e?` };
+                    if (new RegExp(`parosak\\.append\\s*\\(\\s*${v}\\s*\\)`).test(c)) return { ok: true };
+                    return { ok: false, msg: `Ha ${v} páros, hogyan adod hozzá a parosak listához?` };
+                }
+            },
+            {
+                id: 70, topicId: 12,
+                title: "Képes vagyok szétválogatás tételét megvalósítani.",
+                task: "Válogasd szét a szamok elemeit két listába: a pozitívak (> 0) a pozitiv, a többi az egyeb listába kerüljön!",
+                context: "szamok = [-4, 7, 0, 12, -1]",
+                sample: "pozitiv = []\negyeb = []\nfor sz in szamok:\n    if sz > 0:\n        pozitiv.append(sz)\n    else:\n        egyeb.append(sz)",
+                output: "(pozitiv: [7, 12] | egyeb: [-4, 0, -1])",
+                hints: [
+                    "Két üres listára lesz szükséged: pozitiv = [] és egyeb = [].",
+                    "A for cikluson belül használj if-else elágazást: if sz > 0:",
+                    "Az if ágban a pozitiv.append(sz), az else ágban pedig az egyeb.append(sz) utasítás szerepeljen!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (!/\bpozitiv\s*=\s*\[\s*\]/.test(c) || !/\begyeb\s*=\s*\[\s*\]/.test(c)) return { ok: false, msg: "Létrehoztad mindkét üres listát (pozitiv = [] és egyeb = [])?" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+szamok\s*:/);
+                    if (!m) return { ok: false, msg: "Járd be a szamok listát egy for ciklussal!" };
+                    const v = m[1];
+                    if (!new RegExp(`if\\s+${v}\\s*>\\s*0\\s*:`).test(c)) return { ok: false, msg: `Vizsgáld meg if-fel, hogy ${v} > 0!` };
+                    if (!/\belse\s*:/.test(c)) return { ok: false, msg: "Melyik ágba kerülnek a nem pozitív elemek? Használj else: ágat!" };
+                    if (new RegExp(`pozitiv\\.append\\s*\\(\\s*${v}\\s*\\)`).test(c) && new RegExp(`egyeb\\.append\\s*\\(\\s*${v}\\s*\\)`).test(c)) return { ok: true };
+                    return { ok: false, msg: `Fűzd hozzá a(z) ${v} elemet a megfelelő listához mindkét ágban!` };
+                }
+            },
+            {
+                id: 71, topicId: 12,
+                title: "Képes vagyok két lista metszetét (közös elemeit) meghatározni.",
+                task: "Gyűjtsd ki a metszet = [] listába az a lista azon elemeit, amelyek a b listában is szerepelnek!",
+                context: "a = [1, 3, 5, 7]\nb = [3, 4, 7, 9]",
+                sample: "metszet = []\nfor elem in a:\n    if elem in b:\n        metszet.append(elem)",
+                output: "(A metszet lista tartalma: [3, 7])",
+                hints: [
+                    "Először hozz létre egy üres listát: metszet = [].",
+                    "Járd be az a lista elemeit (for elem in a:), és vizsgáld meg az in operátorral, hogy benne van-e a b listában!",
+                    "Ha if elem in b: teljesül, add hozzá a metszet listához: metszet.append(elem)!"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (!/\bmetszet\s*=\s*\[\s*\]/.test(c)) return { ok: false, msg: "Hozd létre először az üres metszet = [] listát!" };
+                    const m = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+a\s*:/);
+                    if (!m) return { ok: false, msg: "Járd be az a listát egy for ciklussal!" };
+                    const v = m[1];
+                    if (!new RegExp(`if\\s+${v}\\s+in\\s+b\\s*:`).test(c)) return { ok: false, msg: `Hogyan vizsgálod meg az in kulcsszóval, hogy ${v} szerepel-e a b listában?` };
+                    if (new RegExp(`metszet\\.append\\s*\\(\\s*${v}\\s*\\)`).test(c)) return { ok: true };
+                    return { ok: false, msg: `Ha közös elemet találtál, fűzd hozzá a metszet listához!` };
+                }
+            },
+            {
+                id: 72, topicId: 12,
+                title: "Képes vagyok egyszerű cserés rendezést megvalósítani (.sort() és sorted() nélkül).",
+                task: "Rendezd növekvő sorrendbe a szamok listát két egymásba ágyazott for ciklussal és elemcserével (a .sort() és sorted() használata nélkül)!",
+                context: "szamok = [9, 2, 7, 4]",
+                sample: "for i in range(len(szamok)):\n    for j in range(i + 1, len(szamok)):\n        if szamok[i] > szamok[j]:\n            szamok[i], szamok[j] = szamok[j], szamok[i]",
+                output: "(A rendezett szamok lista: [2, 4, 7, 9])",
+                hints: [
+                    "A külső ciklus az i indexet lépteti (range(len(szamok))), a belső ciklus pedig a j indexet az i + 1-től a végéig!",
+                    "Ha szamok[i] > szamok[j], akkor rossz sorrendben vannak, tehát meg kell cserélni őket!",
+                    "Pythonban egyetlen sorban cserélhetsz két elemet: szamok[i], szamok[j] = szamok[j], szamok[i]"
+                ],
+                check(code) {
+                    const c = cleanCode(code);
+                    if (/\.sort\s*\(|\bsorted\s*\(/.test(c)) return { ok: false, msg: "Most a beépített .sort() és sorted() nélkül, két egymásba ágyazott for ciklussal és cserével rendezd a listát!" };
+                    const m1 = c.match(/\bfor\s+([a-zA-Z_]\w*)\s+in\s+range\s*\(\s*len\s*\(\s*szamok\s*\)\s*(-\s*1\s*)?\)\s*:/);
+                    if (!m1) return { ok: false, msg: "Írd meg a külső ciklust, amely a lista indexein megy végig: for i in range(len(szamok)):" };
+                    const iVar = m1[1];
+                    const m2 = c.match(new RegExp(`^\\s+for\\s+([a-zA-Z_]\\w*)\\s+in\\s+range\\s*\\(\\s*${iVar}\\s*\\+\\s*1\\s*,\\s*len\\s*\\(\\s*szamok\\s*\\)\\s*\\)\\s*:`, 'm'));
+                    if (!m2) return { ok: false, msg: `Írd meg a belső ciklust, amely ${iVar} + 1-től megy a lista végéig!` };
+                    const jVar = m2[1];
+                    if (!new RegExp(`if\\s+szamok\\s*\\[\\s*${iVar}\\s*\\]\\s*>\\s*szamok\\s*\\[\\s*${jVar}\\s*\\]\\s*:`).test(c)) return { ok: false, msg: `Hasonlítsd össze a két elemet: ha szamok[${iVar}] > szamok[${jVar}], akkor cserélni kell!` };
+                    const swapRe = new RegExp(`szamok\\s*\\[\\s*${iVar}\\s*\\]\\s*,\\s*szamok\\s*\\[\\s*${jVar}\\s*\\]\\s*=\\s*szamok\\s*\\[\\s*${jVar}\\s*\\]\\s*,\\s*szamok\\s*\\[\\s*${iVar}\\s*\\]`);
+                    if (swapRe.test(c)) return { ok: true };
+                    return { ok: false, msg: `Az összehasonlítás jó! Cseréld meg a két elemet: szamok[${iVar}], szamok[${jVar}] = szamok[${jVar}], szamok[${iVar}]` };
+                }
+            }
+        ];
+<!-- ... existing code ... -->
+            contextBox: document.getElementById('contextBox'),
+            contextCode: document.getElementById('contextCode'),
+            filePreviewBox: document.getElementById('filePreviewBox'),
+            filePreviewName: document.getElementById('filePreviewName'),
+            filePreviewContent: document.getElementById('filePreviewContent'),
+            codeEditor: document.getElementById('codeEditor'),
+<!-- ... existing code ... -->
+            attemptBadge: document.getElementById('attemptBadge'),
+            solutionBar: document.getElementById('solutionBar'),
+            solutionHintText: document.getElementById('solutionHintText'),
+            revealSolutionBtn: document.getElementById('revealSolutionBtn'),
+            sampleSolutionBox: document.getElementById('sampleSolutionBox'),
+<!-- ... existing code ... -->
+            if (skill.context) {
+                els.contextBox.classList.remove('hidden');
+                els.contextCode.textContent = skill.context;
+            } else {
+                els.contextBox.classList.add('hidden');
+            }
+
+            if (skill.sampleFileContent) {
+                els.filePreviewBox.classList.remove('hidden');
+                els.filePreviewName.textContent = skill.sampleFileName || 'minta.txt';
+                els.filePreviewContent.textContent = skill.sampleFileContent;
+            } else {
+                els.filePreviewBox.classList.add('hidden');
+            }
+
+            if (state.solved[skill.id]) {
+<!-- ... existing code ... -->
+            // Mintamegoldás sáv frissítése (3 sikertelen próbálkozás után feloldódik)
+            els.sampleSolutionBox.classList.add('hidden');
+            els.sampleSolutionBox.textContent = skill.sample;
+            if (state.solved[skill.id]) {
+                els.revealSolutionBtn.disabled = false;
+                els.solutionHintText.textContent = "A feladatot már megoldottad, bármikor megnézheted a mintát.";
+            } else if (attempts >= 3) {
+                els.revealSolutionBtn.disabled = false;
+                els.solutionHintText.textContent = "Legalább 3 próbálkozásod volt – most már megnézheted a mintamegoldást.";
+            } else {
+                els.revealSolutionBtn.disabled = true;
+                els.solutionHintText.textContent = `A mintamegoldás 3 sikertelen próbálkozás után oldódik fel (${attempts}/3).`;
+            }
+
+            // Mentor napló inicializálása
+<!-- ... existing code ... -->
+            if (result.ok) {
+                state.solved[skill.id] = true;
+                saveState();
+                els.solvedBadge.classList.remove('hidden');
+                els.solvedBadge.classList.add('flex');
+                els.revealSolutionBtn.disabled = false;
+                els.solutionHintText.textContent = "A feladatot megoldottad, bármikor megnézheted a mintát.";
+
+                const nextBtnHtml = skill.id < SKILLS.length
+                    ? `<button onclick="selectSkill(${skill.id + 1})" class="mt-3 w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Következő feladat →</button>`
+                    : `<div class="mt-2 text-xs font-bold text-emerald-700">🏆 Gratulálok, mind a 72 készség végére értél!</div>`;
+<!-- ... existing code ... -->
+            addMentorMessage('question', `
+                <div class="text-[11px] font-bold uppercase tracking-wider text-pyblue mb-1">🦉 ${label}</div>
+                <div class="text-xs sm:text-sm leading-relaxed">${questionHtml}</div>
+            `);
+
+            if (attempts >= 3 && !state.solved[skill.id]) {
+                els.revealSolutionBtn.disabled = false;
+                els.solutionHintText.textContent = "Legalább 3 próbálkozásod volt – most már megnézheted a mintamegoldást.";
+            } else if (!state.solved[skill.id]) {
+                els.solutionHintText.textContent = `A mintamegoldás 3 sikertelen próbálkozás után oldódik fel (${attempts}/3).`;
+            }
+        }
+<!-- ... existing code ... -->
+            els.summaryTableBody.innerHTML = '';
+            TOPICS.forEach(topic => {
+                const topicRow = document.createElement('tr');
+                topicRow.className = 'bg-slate-50';
+                topicRow.innerHTML = `<td colspan="5" class="py-2.5 px-4 font-bold text-pyblue-dark text-xs uppercase tracking-wider">${topic.name}</td>`;
+                els.summaryTableBody.appendChild(topicRow);
+
+                SKILLS.filter(s => s.topicId === topic.id).forEach(skill => {
+                    const isSolved = !!state.solved[skill.id];
+                    const ev = state.evals[skill.id];
+                    let evBadge = '<span class="text-slate-400">Nincs megadva</span>';
+                    if (ev === 'mastered') evBadge = '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-xs">Önállóan megy</span>';
+                    if (ev === 'help') evBadge = '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold text-xs">Segítséggel megy</span>';
+                    if (ev === 'practice') evBadge = '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-semibold text-xs">Még gyakorlom</span>';
+
+                    const safeSample = skill.sample.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-50/80';
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-4 text-slate-400 font-mono align-top">${skill.id}</td>
+                        <td class="py-2.5 px-4 text-slate-800 font-medium align-top">${skill.title}</td>
+                        <td class="py-2.5 px-4 font-mono text-xs text-slate-600 align-top whitespace-pre-wrap">${safeSample}</td>
+                        <td class="py-2.5 px-4 align-top">${isSolved ? '<span class="text-emerald-600 font-bold">✓ Megoldva</span>' : '<span class="text-slate-400">Folyamatban</span>'}</td>
+                        <td class="py-2.5 px-4 align-top">${evBadge}</td>
+                    `;
+                    els.summaryTableBody.appendChild(tr);
+                });
+            });
+        }
+<!-- ... existing code ... -->
