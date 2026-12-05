@@ -573,7 +573,7 @@
     <div class="brand-icon">Py</div>
     <div>
       <h1>Python interaktív gyakorló</h1>
-      <p>82 lépéses interaktív gyakorló &amp; Szókratészi mentor</p>
+      <p>82 lépéses interaktív gyakorló &amp; tanulótárs</p>
     </div>
   </div>
   <div class="header-mid">
@@ -699,7 +699,7 @@
 
       <section class="card mentor-card">
         <div class="panel-header">
-          <span>🦉 Szókratészi mentor</span>
+          <span>🦉 Tanulótárs</span>
           <span class="badge badge-muted" id="attemptBadge">Próbálkozások: 0</span>
         </div>
         <div class="mentor-log" id="mentorLog"></div>
@@ -831,7 +831,7 @@
     </div>
     <div class="modal-body">
       <p style="font-size:0.86rem; color:var(--text-sec); margin-bottom:0.65rem;">
-        Válassz ki <strong>1–3 témakört</strong> és a feladatsor hosszát! A próbadolgozat ideje alatt a <strong>Szókratészi mentor</strong>, a <strong>mintamegoldás</strong> és az <strong>utasítástár</strong> ki van kapcsolva. A végén részletes, százalékos értékelőlapot kapsz.
+        Válassz ki <strong>1–3 témakört</strong> és a feladatsor hosszát! A próbadolgozat ideje alatt a <strong>Tanulótárs</strong>, a <strong>mintamegoldás</strong> és az <strong>utasítástár</strong> ki van kapcsolva. A végén részletes, százalékos értékelőlapot kapsz.
       </p>
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
         <span style="font-size:0.82rem; font-weight:700;">1. Válassz 1–3 témakört:</span>
@@ -2802,7 +2802,7 @@ document.addEventListener("DOMContentLoaded", function() {
     els.mentorLog.innerHTML = "";
     const answeredCnt = exam.tasks.filter(x => stripComments(x.code).length > 0 && x.code !== (x.task.starter || "")).length;
     addMsg("msg-intro", "📝 Próbadolgozat mód aktív",
-      "A <strong>Szókratészi Mentor</strong> és a <strong>mintamegoldás</strong> jelenleg ki van kapcsolva.<br><br>" +
+      "A <strong>Tanulótárs</strong> és a <strong>mintamegoldás</strong> jelenleg ki van kapcsolva.<br><br>" +
       `Eddig megválaszolt feladatok: <strong>${answeredCnt} / ${exam.tasks.length}</strong>.<br>` +
       "A fenti számgombokkal szabadon válthatsz a feladatok között, és bármikor beadhatod a dolgozatot.");
 
